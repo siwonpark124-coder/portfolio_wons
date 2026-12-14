@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>원즈 WONS — 포트폴리오</title>
+<meta name="description" content="대학생·취준생을 위한 자기계발·생산성 채널 원즈 WONS 운영 포트폴리오">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:#ffffff; --bg2:#f4f6f8; --bg3:#eceff3;
+  --ink:#161c24; --body:#39414c; --muted:#7c8591;
+  --acc:#2d5b8c; --acc2:#4f7fb3; --gold:#b07d2b;
+  --line:rgba(22,28,36,0.11); --line2:rgba(22,28,36,0.06);
+}
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg); color:var(--body);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',sans-serif;
+  font-weight:400; font-size:17px; line-height:1.8; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:9px;height:9px} ::-webkit-scrollbar-track{background:var(--bg2)} ::-webkit-scrollbar-thumb{background:#cdd3db;border-radius:5px}
+a { color:var(--acc); }
+.inner { max-width:1180px; margin:0 auto; padding:0 40px; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,0); transition:background .3s,border-color .3s; border-bottom:1px solid transparent; }
+nav.scrolled { background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line2); }
+.nav-inner { max-width:1180px; margin:0 auto; padding:0 40px; display:flex; justify-content:space-between; align-items:center; height:66px; }
+.nav-logo { font-size:18px; font-weight:700; color:var(--ink); text-decoration:none; }
+.nav-logo span { color:var(--acc); }
+.nav-links { display:flex; gap:26px; list-style:none; }
+.nav-links a { font-size:13.5px; font-weight:500; letter-spacing:.02em; color:var(--body); text-decoration:none; transition:color .2s; }
+.nav-links a:hover { color:var(--acc); }
+
+/* SECTION BASE */
+section { padding:84px 0; border-bottom:1px solid var(--line2); }
+.section-label { font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin-bottom:14px; }
+.section-title { font-size:clamp(28px,3.4vw,42px); font-weight:800; line-height:1.22; color:var(--ink); letter-spacing:-.015em; margin-bottom:16px; }
+.section-title em { font-style:normal; color:var(--acc); }
+.section-lead { font-size:18px; color:var(--body); line-height:1.75; max-width:780px; }
+.body-text { font-size:17px; line-height:1.9; color:var(--body); }
+.body-text p + p { margin-top:16px; }
+.body-text strong { color:var(--ink); font-weight:700; }
+.reveal { opacity:0; transform:translateY(12px); transition:opacity .5s ease,transform .5s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1{transition-delay:.05s} .reveal-delay-2{transition-delay:.1s}
+
+.split { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:56px; align-items:start; margin-top:36px; }
+.split-main, .split-side { min-width:0; }
+
+/* IMAGE SLOTS (placeholder) */
+.ref-block { margin-top:22px; }
+.split-side .ref-block:first-child { margin-top:0; }
+.ref-caption { font-size:13px; color:var(--muted); margin-bottom:10px; }
+.ref-strip { display:flex; flex-wrap:nowrap; gap:10px; max-width:100%; overflow-x:auto; padding-bottom:8px; }
+.ph { flex-shrink:0; height:158px; aspect-ratio:9/16; border:1.5px dashed #c3cad3; border-radius:9px; background:var(--bg2); display:flex; align-items:center; justify-content:center; text-align:center; padding:10px; font-size:11.5px; line-height:1.45; color:var(--muted); }
+.ph.sq { aspect-ratio:4/5; }
+.ph.wide { aspect-ratio:16/10; }
+.refshot { border-radius:9px; border:1px solid var(--line); background:var(--bg2); cursor:zoom-in; display:block; flex-shrink:0; height:158px; width:auto; }
+.hero-shots { display:flex; flex-direction:column; gap:12px; }
+.hero-shots .row { display:flex; gap:12px; }
+.hero-shots .ph, .hero-shots .refshot { height:170px; }
+
+/* HERO */
+#hero { padding:128px 0 76px; }
+#hero .inner { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:56px; align-items:center; }
+.hero-eyebrow { font-size:13.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin-bottom:18px; }
+.hero-title { font-size:clamp(44px,5.6vw,68px); font-weight:800; line-height:1.05; letter-spacing:-.025em; color:var(--ink); margin-bottom:8px; }
+.hero-old { font-size:15px; color:var(--muted); margin-bottom:22px; }
+.hero-subtitle { font-size:19px; color:var(--body); line-height:1.65; margin-bottom:10px; }
+.hero-date { font-size:14.5px; color:var(--muted); display:block; }
+.hero-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:22px 28px; margin-top:34px; }
+.hero-stat-num { font-size:clamp(30px,3.4vw,40px); font-weight:800; color:var(--ink); line-height:1; display:block; letter-spacing:-.02em; }
+.hero-stat-num.accent { color:var(--acc); }
+.hero-stat-label { font-size:13.5px; font-weight:500; color:var(--muted); display:block; margin-top:8px; }
+
+/* PIVOT */
+.pivot-step { padding:30px 0; border-top:1px solid var(--line2); }
+.pivot-step:first-of-type { border-top:none; }
+.pivot-badge { display:inline-flex; align-items:center; gap:10px; margin-bottom:12px; }
+.pivot-dot { width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; flex-shrink:0; }
+.step-1 .pivot-dot { background:#e6eaef; color:var(--muted); }
+.step-2 .pivot-dot { background:rgba(176,125,43,.13); color:var(--gold); }
+.step-3 .pivot-dot, .step-4 .pivot-dot { background:rgba(45,91,140,.13); color:var(--acc); }
+.pivot-phase { font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+.pivot-title { font-size:22px; font-weight:800; color:var(--ink); margin-bottom:10px; letter-spacing:-.01em; }
+.pivot-desc { font-size:17px; line-height:1.9; color:var(--body); }
+.pivot-desc strong { color:var(--ink); font-weight:700; }
+.pivot-result { display:inline-block; margin-top:14px; font-size:13.5px; font-weight:600; padding:6px 14px; border-radius:7px; }
+.result-mid  { background:rgba(176,125,43,.12); color:var(--gold); }
+.result-good { background:rgba(45,91,140,.11); color:var(--acc); }
+.result-gray { background:#e6eaef; color:var(--muted); }
+
+/* FORMATS */
+.format-item { padding:34px 0; border-top:1px solid var(--line2); }
+.format-item:first-of-type { border-top:none; }
+.format-head { display:flex; align-items:baseline; gap:14px; margin-bottom:10px; flex-wrap:wrap; }
+.format-num { font-size:16px; font-weight:800; color:var(--acc); }
+.format-title { font-size:23px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+.format-type { font-size:14px; font-weight:600; color:var(--muted); }
+.format-desc { font-size:17px; line-height:1.9; color:var(--body); }
+.format-desc strong { color:var(--ink); font-weight:700; }
+.format-badge { font-size:13.5px; font-weight:600; padding:6px 14px; border-radius:7px; display:inline-block; margin-top:14px; margin-right:6px; }
+.badge-acc { background:rgba(45,91,140,.11); color:var(--acc); }
+.badge-gold { background:rgba(176,125,43,.12); color:var(--gold); }
+.badge-gray { background:#e6eaef; color:var(--muted); }
+
+/* STATS */
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px; }
+.stat-item { padding:32px 20px; background:var(--bg2); border:1px solid var(--line2); border-radius:12px; text-align:center; }
+.stat-number { font-size:clamp(28px,3.2vw,42px); font-weight:800; color:var(--ink); line-height:1; display:block; letter-spacing:-.02em; }
+.stat-number.acc{color:var(--acc)} .stat-number.gold{color:var(--gold)}
+.stat-unit { font-size:18px; font-weight:600; color:var(--muted); }
+.stat-label { font-size:15px; font-weight:700; color:var(--ink); margin-top:14px; display:block; }
+.stat-sub { font-size:12.5px; color:var(--muted); margin-top:4px; display:block; }
+.stats-source { font-size:13px; color:var(--muted); margin-top:22px; }
+
+/* CHARTS */
+.chart-card { margin-top:30px; background:var(--bg2); border:1px solid var(--line2); border-radius:14px; padding:30px 30px 22px; }
+.chart-title { font-size:16px; font-weight:800; color:var(--ink); margin-bottom:16px; }
+.chart-scroll { overflow-x:auto; }
+.trend-chart { width:100%; min-width:680px; height:auto; display:block; }
+.trend-chart .cval { font-size:12px; font-weight:600; fill:var(--body); }
+.trend-chart .cval.peak { fill:var(--gold); font-weight:700; font-size:13px; }
+.trend-chart .cmon { font-size:10.5px; fill:var(--muted); }
+.trend-chart .hlab { font-size:13.5px; font-weight:600; fill:var(--ink); }
+.trend-chart .hval { font-size:13px; font-weight:700; fill:var(--body); }
+.trend-chart .hval.peak { fill:var(--gold); }
+.trend-chart .hn { font-size:11.5px; fill:var(--muted); }
+.chart-legend { display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:14px; border-top:1px solid var(--line2); font-size:13.5px; color:var(--body); flex-wrap:wrap; gap:8px; }
+.chart-legend .lg-dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; vertical-align:middle; background:var(--gold); }
+.chart-legend .chart-unit { color:var(--muted); }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.mini-card { padding:22px 24px; background:var(--bg2); border:1px solid var(--line2); border-radius:12px; }
+.mini-card strong { color:var(--ink); font-weight:700; display:block; font-size:16px; margin-bottom:8px; }
+.mini-card p, .mini-card li { font-size:15.5px; line-height:1.75; color:var(--body); }
+.mini-card ul { padding-left:18px; }
+
+/* AWARDS */
+.award-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:30px; }
+.award { padding:26px 22px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.award .a-k { font-size:12.5px; font-weight:700; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+.award .a-v { font-size:24px; font-weight:800; color:var(--acc); margin:8px 0 6px; letter-spacing:-.01em; }
+.award .a-d { font-size:14.5px; line-height:1.65; color:var(--body); }
+
+/* TABLES */
+.tbl-wrap { overflow-x:auto; margin-top:22px; border:1px solid var(--line2); border-radius:12px; }
+table { width:100%; border-collapse:collapse; font-size:15px; min-width:760px; }
+th { text-align:left; font-size:12.5px; font-weight:700; letter-spacing:.04em; color:var(--muted); background:var(--bg2); padding:12px 16px; border-bottom:1px solid var(--line); }
+td { padding:13px 16px; border-bottom:1px solid var(--line2); vertical-align:top; line-height:1.65; }
+tr:last-child td { border-bottom:none; }
+td strong { color:var(--ink); }
+.tag { display:inline-block; font-size:12px; font-weight:600; padding:2px 9px; border-radius:6px; white-space:nowrap; }
+.tag-done { background:rgba(45,91,140,.11); color:var(--acc); }
+.tag-no { background:#e6eaef; color:var(--muted); }
+.tag-rule { background:rgba(176,125,43,.12); color:var(--gold); }
+
+/* COLLAB CARDS */
+.collab-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px; }
+.collab { padding:26px 24px; background:var(--bg2); border:1px solid var(--line2); border-radius:14px; display:flex; flex-direction:column; }
+.collab .c-topic { font-size:12.5px; font-weight:700; letter-spacing:.05em; color:var(--acc); margin-bottom:8px; }
+.collab .c-name { font-size:21px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+.collab .c-what { font-size:14px; color:var(--muted); margin-bottom:12px; }
+.collab .c-price { font-size:18px; font-weight:800; color:var(--ink); margin-bottom:12px; }
+.collab p { font-size:15px; line-height:1.75; color:var(--body); }
+.collab p + p { margin-top:8px; }
+.collab p strong { color:var(--ink); }
+.collab .c-res { margin-top:auto; padding-top:14px; font-size:13.5px; font-weight:600; color:var(--acc); }
+
+/* LEARNINGS */
+.learnings-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+.learning-item { padding:22px 24px; background:var(--bg2); border:1px solid var(--line2); border-radius:12px; }
+.learning-item strong { color:var(--ink); font-weight:700; display:block; font-size:16px; margin-bottom:6px; }
+.learning-item p { font-size:15.5px; line-height:1.75; color:var(--body); }
+
+/* OPS */
+.ai-list { margin-top:12px; }
+.ai-item { padding:22px 0; border-top:1px solid var(--line2); display:grid; grid-template-columns:150px 1fr; gap:28px; align-items:baseline; }
+.ai-item:first-child { border-top:none; }
+.ai-item .ai-k { font-size:18px; font-weight:800; color:var(--ink); }
+.ai-item .ai-v { font-size:16.5px; line-height:1.8; color:var(--body); }
+.ai-note { margin-top:28px; padding:28px 30px; background:var(--bg2); border:1px solid var(--line2); border-radius:14px; font-size:16.5px; line-height:1.85; color:var(--body); }
+.ai-note strong { color:var(--ink); font-weight:700; }
+
+/* FOOTER */
+footer { background:var(--ink); padding:56px 0; border:none; }
+footer .inner { display:flex; justify-content:space-between; align-items:flex-end; gap:36px; flex-wrap:wrap; }
+.footer-title { font-size:30px; font-weight:800; color:#fff; margin-bottom:12px; letter-spacing:-.01em; }
+.footer-title em { font-style:normal; color:#8fb3da; }
+.footer-sub { font-size:15px; line-height:1.7; color:#aab3be; max-width:440px; }
+.footer-right { text-align:right; }
+.footer-brand { font-size:15px; font-weight:600; color:#e3e8ee; margin-bottom:6px; }
+.footer-brand a { color:#e3e8ee; text-decoration:none; }
+.footer-copy { font-size:12.5px; color:#8c96a2; margin-top:8px; }
+
+/* LIGHTBOX */
+.lightbox { position:fixed; inset:0; background:rgba(14,18,24,.93); display:none; align-items:center; justify-content:center; z-index:1000; padding:32px; cursor:zoom-out; }
+.lightbox.open { display:flex; }
+.lightbox img { max-width:94vw; max-height:88vh; border-radius:8px; }
+.lightbox-close { position:fixed; top:16px; right:24px; font-size:34px; line-height:1; color:#fff; opacity:.85; cursor:pointer; }
+.lightbox-cap { position:fixed; bottom:22px; left:0; right:0; text-align:center; color:#e3e8ee; font-size:14px; padding:0 24px; }
+
+@media (max-width:900px) {
+  .inner,.nav-inner { padding:0 22px; }
+  .nav-links { display:none; }
+  section { padding:56px 0; }
+  #hero { padding:96px 0 56px; }
+  #hero .inner { grid-template-columns:1fr; gap:40px; }
+  .hero-visual { order:-1; }
+  .split { grid-template-columns:1fr; gap:26px; }
+  .stats-grid, .award-grid { grid-template-columns:repeat(2,1fr); }
+  .collab-grid, .learnings-grid, .two-col { grid-template-columns:1fr; }
+  .ai-item { grid-template-columns:1fr; gap:6px; }
+  footer .inner { flex-direction:column; align-items:flex-start; }
+  .footer-right { text-align:left; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">원즈 <span>WONS</span></a>
+    <ul class="nav-links">
+      <li><a href="#story">개요</a></li>
+      <li><a href="#stats">성과</a></li>
+      <li><a href="#evidence">데이터</a></li>
+      <li><a href="#strategy">전략</a></li>
+      <li><a href="#formats">콘텐츠</a></li>
+      <li><a href="#galaxy">갤대서</a></li>
+      <li><a href="#collab">협업</a></li>
+      <li><a href="#ops">운영</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="inner">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Self-Branding Channel · Portfolio</p>
+      <h1 class="hero-title">원즈 WONS</h1>
+      <p class="hero-old">Step by step, Day by day · Instagram @wons_routine · YouTube @원즈WONS · Naver Blog</p>
+      <p class="hero-subtitle">대학생·취준생을 위한 자기계발·생산성 채널을<br>기획·제작·자동화·브랜드 협업까지 1인 체제로 운영한 기록입니다.</p>
+      <span class="hero-date">2025.10 블로그 시작 · 2026.01 인스타·유튜브 시작 · 운영 중 (수치 기준일 2026.12.14)</span>
+      <div class="hero-stats">
+        <div><span class="hero-stat-num accent">10,023</span><span class="hero-stat-label">인스타그램 팔로워</span></div>
+        <div><span class="hero-stat-num">23배</span><span class="hero-stat-label">19주간 팔로워 증가 (427 → 10,023)</span></div>
+        <div><span class="hero-stat-num">177만</span><span class="hero-stat-label">인스타그램 누적 조회</span></div>
+        <div><span class="hero-stat-num accent">1위</span><span class="hero-stat-label">갤럭시 대학생 서포터즈 6기 1분기 (100명 중)</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-shots">
+        <div class="row">
+          <div class="ph">인스타그램 프로필 캡처</div>
+          <div class="ph">대표 릴스<br>(클로드 주식 분석)</div>
+        </div>
+        <div class="row">
+          <div class="ph">인스타그램 피드 캡처</div>
+          <div class="ph">유튜브 채널 캡처</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="story">
+  <div class="inner">
+    <p class="section-label reveal">Overview</p>
+    <h2 class="section-title reveal reveal-delay-1">대외활동 계정을 <em>셀프브랜딩 채널</em>로</h2>
+    <div class="split">
+      <div class="split-main">
+        <div class="body-text reveal reveal-delay-2">
+          <p>원즈는 <strong>삼성 갤럭시 대학생 서포터즈 6기</strong> 활동을 위해 만든 채널입니다. 미션 콘텐츠만 올리는 홍보 계정은 아무도 찾아보지 않을 것이라고 판단했고, 처음부터 <strong>대학생·취준생을 위한 자기계발·생산성 채널</strong>로 방향을 잡았습니다.</p>
+          <p>미션 주제도 대학생·취준생의 관심사로 바꿔서 풀었습니다. 채널 이미지가 정보형으로 자리 잡자 미션 콘텐츠도 유용한 정보로 받아들여졌고, 그 결과 <strong>1분기 100명 중 1위</strong>, 갤럭시 북6 미션 1위를 기록했습니다.</p>
+          <p>2026년 8월, 클로드로 주식 분석을 자동화한 릴스가 <strong>68.4만 회</strong> 조회되며 팔로워가 2주 만에 427명에서 6,433명으로 늘었고, 10월에 <strong>1만 명</strong>을 넘었습니다. 이후 AI 툴 브랜드의 협업 제안이 이어져 유료 협업 2건과 현물 협찬 1건을 진행했습니다.</p>
+          <p>얼굴을 노출하지 않고 화면 녹화와 나레이션으로 운영하며, 기획·제작·발행·성과 수집을 Claude Code 기반으로 자동화해 <strong>릴스 1편 제작 시간을 2시간에서 10분</strong>으로 줄였습니다.</p>
+        </div>
+      </div>
+      <div class="split-side reveal reveal-delay-2">
+        <div class="ref-block">
+          <p class="ref-caption">채널 화면 (이미지 준비 중)</p>
+          <div class="ref-strip">
+            <div class="ph">인스타그램 프로필</div>
+            <div class="ph">유튜브 쇼츠 목록</div>
+            <div class="ph">네이버 블로그</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="inner">
+    <p class="section-label reveal">By the Numbers</p>
+    <h2 class="section-title reveal reveal-delay-1">핵심 <em>성과 지표</em></h2>
+    <p class="section-lead reveal reveal-delay-2">인스타그램·유튜브·네이버 블로그 3개 플랫폼의 누적 성과입니다. 모든 수치는 각 플랫폼 API와 관리자 통계 원본에 기반합니다.</p>
+    <div class="stats-grid reveal reveal-delay-2">
+      <div class="stat-item"><span class="stat-number acc">10,023</span><span class="stat-label">인스타그램 팔로워</span><span class="stat-sub">2026.08.02 427명에서 시작</span></div>
+      <div class="stat-item"><span class="stat-number">177<span class="stat-unit">만</span></span><span class="stat-label">인스타그램 누적 조회</span><span class="stat-sub">Views</span></div>
+      <div class="stat-item"><span class="stat-number acc">28,636</span><span class="stat-label">누적 저장</span><span class="stat-sub">평균 저장률 2.52%</span></div>
+      <div class="stat-item"><span class="stat-number">11,406</span><span class="stat-label">누적 공유</span><span class="stat-sub">Shares</span></div>
+      <div class="stat-item"><span class="stat-number gold">68.4<span class="stat-unit">만</span></span><span class="stat-label">단일 최고 릴스</span><span class="stat-sub">클로드 주식 분석 자동화</span></div>
+      <div class="stat-item"><span class="stat-number">24.1<span class="stat-unit">만</span></span><span class="stat-label">유튜브 누적 조회</span><span class="stat-sub">공개 영상 83개 · 시청 약 1,013시간</span></div>
+      <div class="stat-item"><span class="stat-number">1.16<span class="stat-unit">만</span></span><span class="stat-label">블로그 누적 조회</span><span class="stat-sub">글 47개</span></div>
+      <div class="stat-item"><span class="stat-number">219<span class="stat-unit">개</span></span><span class="stat-label">누적 콘텐츠</span><span class="stat-sub">인스타 89 · 유튜브 83 · 블로그 47</span></div>
+    </div>
+    <p class="stats-source reveal">* 기준일 2026.12.14 · Instagram Graph API, YouTube Data·Analytics API, 네이버 블로그 관리자 통계(2025.11–2026.11 월별 합) · 저장률 = 저장 ÷ 도달</p>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="inner">
+    <p class="section-label reveal">The Evidence</p>
+    <h2 class="section-title reveal reveal-delay-1">팔로워 성장과 <em>저장률</em></h2>
+    <p class="section-lead reveal reveal-delay-2">팔로워 증가분의 대부분은 8월 첫 2주, 클로드 주식 분석 릴스와 4일 연속 후속편 직후에 생겼습니다. 주제별로는 AI·자동화 튜토리얼의 저장률이 가장 높았습니다.</p>
+
+    <div class="chart-card reveal reveal-delay-2">
+      <p class="chart-title">인스타그램 팔로워 주간 스냅샷</p>
+      <div class="chart-scroll">
+        <svg class="trend-chart" viewBox="0 0 900 300" role="img" aria-label="인스타그램 팔로워 주간 추이 막대그래프">
+          <defs>
+            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a88bb"/><stop offset="1" stop-color="#2d5b8c"/></linearGradient>
+            <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9c45"/><stop offset="1" stop-color="#b07d2b"/></linearGradient>
+          </defs>
+<line x1="8" y1="266" x2="892" y2="266" stroke="rgba(22,28,36,0.14)" stroke-width="1"/>
+<rect x="8.0" y="256.3" width="38.9" height="9.7" rx="2" fill="url(#barGrad)"/>
+<text x="27.5" y="250.3" text-anchor="middle" class="cval">427</text>
+<text x="27.5" y="284" text-anchor="middle" class="cmon">7/27</text>
+<rect x="54.9" y="181.6" width="38.9" height="84.4" rx="2" fill="url(#barPeak)"/>
+<text x="74.4" y="175.6" text-anchor="middle" class="cval peak">3,722</text>
+<text x="74.4" y="284" text-anchor="middle" class="cmon">8/3</text>
+<rect x="101.9" y="120.2" width="38.9" height="145.8" rx="2" fill="url(#barPeak)"/>
+<text x="121.4" y="114.2" text-anchor="middle" class="cval peak">6,433</text>
+<text x="121.4" y="284" text-anchor="middle" class="cmon">8/10</text>
+<rect x="148.8" y="75.3" width="38.9" height="190.7" rx="2" fill="url(#barGrad)"/>
+<text x="168.3" y="69.3" text-anchor="middle" class="cval">8,414</text>
+<text x="168.3" y="284" text-anchor="middle" class="cmon">8/24</text>
+<rect x="195.8" y="62.5" width="38.9" height="203.5" rx="2" fill="url(#barGrad)"/>
+<text x="215.3" y="284" text-anchor="middle" class="cmon">8/31</text>
+<rect x="242.7" y="56.4" width="38.9" height="209.6" rx="2" fill="url(#barGrad)"/>
+<text x="262.2" y="284" text-anchor="middle" class="cmon">9/7</text>
+<rect x="289.7" y="52.8" width="38.9" height="213.2" rx="2" fill="url(#barGrad)"/>
+<text x="309.2" y="284" text-anchor="middle" class="cmon">9/14</text>
+<rect x="336.6" y="48.4" width="38.9" height="217.6" rx="2" fill="url(#barGrad)"/>
+<text x="356.1" y="284" text-anchor="middle" class="cmon">9/21</text>
+<rect x="383.6" y="43.6" width="38.9" height="222.4" rx="2" fill="url(#barGrad)"/>
+<text x="403.1" y="37.6" text-anchor="middle" class="cval">9,810</text>
+<text x="403.1" y="284" text-anchor="middle" class="cmon">9/28</text>
+<rect x="430.5" y="41.8" width="38.9" height="224.2" rx="2" fill="url(#barGrad)"/>
+<text x="450.0" y="284" text-anchor="middle" class="cmon">10/5</text>
+<rect x="477.5" y="40.0" width="38.9" height="226.0" rx="2" fill="url(#barGrad)"/>
+<text x="496.9" y="284" text-anchor="middle" class="cmon">10/12</text>
+<rect x="524.4" y="38.3" width="38.9" height="227.7" rx="2" fill="url(#barPeak)"/>
+<text x="543.9" y="32.3" text-anchor="middle" class="cval peak">10,045</text>
+<text x="543.9" y="284" text-anchor="middle" class="cmon">10/19</text>
+<rect x="571.4" y="38.1" width="38.9" height="227.9" rx="2" fill="url(#barGrad)"/>
+<text x="590.8" y="284" text-anchor="middle" class="cmon">10/26</text>
+<rect x="618.3" y="38.2" width="38.9" height="227.8" rx="2" fill="url(#barGrad)"/>
+<text x="637.8" y="284" text-anchor="middle" class="cmon">11/2</text>
+<rect x="665.3" y="38.6" width="38.9" height="227.4" rx="2" fill="url(#barGrad)"/>
+<text x="684.7" y="284" text-anchor="middle" class="cmon">11/9</text>
+<rect x="712.2" y="39.0" width="38.9" height="227.0" rx="2" fill="url(#barGrad)"/>
+<text x="731.7" y="284" text-anchor="middle" class="cmon">11/16</text>
+<rect x="759.2" y="38.4" width="38.9" height="227.6" rx="2" fill="url(#barGrad)"/>
+<text x="778.6" y="284" text-anchor="middle" class="cmon">11/23</text>
+<rect x="806.1" y="38.4" width="38.9" height="227.6" rx="2" fill="url(#barGrad)"/>
+<text x="825.6" y="284" text-anchor="middle" class="cmon">11/30</text>
+<rect x="853.1" y="38.8" width="38.9" height="227.2" rx="2" fill="url(#barGrad)"/>
+<text x="872.5" y="32.8" text-anchor="middle" class="cval">10,025</text>
+<text x="872.5" y="284" text-anchor="middle" class="cmon">12/7</text>
+        </svg>
+      </div>
+      <div class="chart-legend">
+        <span><i class="lg-dot"></i>8/5 클로드 릴스 직후 2주와 1만 돌파 주 (2026.10.19 주 10,045명)</span>
+        <span class="chart-unit">단위 : 명 · 주 시작일 기준 · 8/17 주 스냅샷 없음</span>
+      </div>
+    </div>
+
+    <div class="chart-card reveal reveal-delay-2">
+      <p class="chart-title">인스타그램 주제별 저장률</p>
+      <div class="chart-scroll">
+        <svg class="trend-chart" viewBox="0 0 900 300" role="img" aria-label="주제별 저장률 가로 막대그래프">
+          <defs>
+            <linearGradient id="hbarGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d5b8c"/><stop offset="1" stop-color="#5a88bb"/></linearGradient>
+            <linearGradient id="hbarPeak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b07d2b"/><stop offset="1" stop-color="#cf9c45"/></linearGradient>
+          </defs>
+<text x="136" y="39" text-anchor="end" class="hlab">AI·자동화</text>
+<rect x="150" y="24" width="547.1" height="22" rx="3" fill="url(#hbarPeak)"/>
+<text x="707.1" y="40" class="hval peak">3.53%</text>
+<text x="767.1" y="40" class="hn">게시물 25개</text>
+<text x="136" y="83" text-anchor="end" class="hlab">생산성·루틴</text>
+<rect x="150" y="68" width="457.2" height="22" rx="3" fill="url(#hbarGrad)"/>
+<text x="617.2" y="84" class="hval">2.95%</text>
+<text x="677.2" y="84" class="hn">게시물 6개</text>
+<text x="136" y="127" text-anchor="end" class="hlab">취업·대외활동</text>
+<rect x="150" y="112" width="224.8" height="22" rx="3" fill="url(#hbarGrad)"/>
+<text x="384.8" y="128" class="hval">1.45%</text>
+<text x="444.8" y="128" class="hn">게시물 15개</text>
+<text x="136" y="171" text-anchor="end" class="hlab">공부·자격증</text>
+<rect x="150" y="156" width="195.3" height="22" rx="3" fill="url(#hbarGrad)"/>
+<text x="355.3" y="172" class="hval">1.26%</text>
+<text x="415.3" y="172" class="hn">게시물 12개</text>
+<text x="136" y="215" text-anchor="end" class="hlab">브이로그·일상</text>
+<rect x="150" y="200" width="117.8" height="22" rx="3" fill="url(#hbarGrad)"/>
+<text x="277.8" y="216" class="hval">0.76%</text>
+<text x="337.8" y="216" class="hn">게시물 5개</text>
+<text x="136" y="259" text-anchor="end" class="hlab">갤럭시·기기</text>
+<rect x="150" y="244" width="116.2" height="22" rx="3" fill="url(#hbarGrad)"/>
+<text x="276.2" y="260" class="hval">0.75%</text>
+<text x="336.2" y="260" class="hn">게시물 19개</text>
+<line x1="540.6" y1="14" x2="540.6" y2="284" stroke="rgba(22,28,36,0.28)" stroke-dasharray="3 4"/>
+<text x="546.6" y="288" class="hn">채널 평균 2.52%</text>
+        </svg>
+      </div>
+      <div class="chart-legend">
+        <span>튜토리얼·사용법 형식 3.56%, 스토리·경험담 형식 0.89%</span>
+        <span class="chart-unit">저장률 = 저장 ÷ 도달 · 인스타그램 게시물 89개 기준</span>
+      </div>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="mini-card">
+        <strong>누가 보나: 인스타그램 팔로워</strong>
+        <p>25–44세가 72%이고, 35–44세가 39.8%로 가장 많습니다. 대학생·취준생 시선으로 만든 AI 활용 콘텐츠가 AI 자동화에 관심 있는 직장인층까지 닿았습니다.</p>
+      </div>
+      <div class="mini-card">
+        <strong>누가 보나: 유튜브 시청자</strong>
+        <p>유입의 49%가 유튜브 검색, 39%가 쇼츠 피드입니다. 최고 조회 쇼츠와 롱폼이 모두 "~하는 법" 제목이라 검색 자산으로 오래 노출됩니다.</p>
+      </div>
+    </div>
+    <p class="stats-source reveal">* 팔로워 스냅샷은 2026.08.02부터 주간 수집 · 오디언스는 Instagram follower_demographics, YouTube Analytics 채널 전체 기간</p>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="inner">
+    <p class="section-label reveal">Strategy &amp; Pivot</p>
+    <h2 class="section-title reveal reveal-delay-1">데이터로 정한 <em>채널 방향</em></h2>
+    <p class="section-lead reveal reveal-delay-2">채널 정체성을 먼저 정하고, 조회와 저장의 차이를 확인한 뒤 핵심 지표를 바꿨습니다. 그 지표에 맞춘 콘텐츠가 성장의 기점이 됐습니다.</p>
+
+    <div class="pivot-step step-1 reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="pivot-badge"><span class="pivot-dot">01</span><span class="pivot-phase">2025.12 – 2026.01 · 정체성 설정</span></div>
+          <p class="pivot-title">처음부터 자기계발·생산성 채널로 설계</p>
+          <p class="pivot-desc">갤대서 합격 직후 유튜브 채널을 열면서, 미션만 올리는 계정은 활동이 끝나면 남는 것이 없다고 판단했습니다. 타깃을 <strong>대학생·취준생</strong>으로 정하고 공부법·자격증·대외활동·AI 활용을 다루는 채널로 시작했습니다. 1월 토익 900 벼락치기 롱폼은 조회 1.2만 회, 구독 유입 52명을 기록했습니다.</p>
+          <span class="pivot-result result-gray">채널 정체성 확립</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">초기 콘텐츠</p>
+            <div class="ref-strip">
+              <div class="ph">토익 900 롱폼 썸네일</div>
+              <div class="ph">A+ 공부법 릴스</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pivot-step step-2 reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="pivot-badge"><span class="pivot-dot">02</span><span class="pivot-phase">2026.02 · 지표 재정의</span></div>
+          <p class="pivot-title">조회 35.9만 회 릴스가 팔로워로 이어지지 않은 이유</p>
+          <p class="pivot-desc">2월 공감형 브이로그 릴스 "25세 뒤늦게 정신차린 대학생"은 조회 <strong>35.9만 회</strong>를 기록했지만 저장률은 <strong>0.40%</strong>였고, 팔로워는 거의 늘지 않았습니다. 공감형 콘텐츠는 퍼지지만 다시 찾아볼 이유가 적다고 보고, <strong>저장률</strong>을 핵심 지표로 정했습니다.</p>
+          <span class="pivot-result result-mid">핵심 지표: 저장률</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">비교 사례</p>
+            <div class="ref-strip">
+              <div class="ph">공감형 브이로그 릴스<br>(2/8)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pivot-step step-3 reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="pivot-badge"><span class="pivot-dot">03</span><span class="pivot-phase">2026.08 · 성장</span></div>
+          <p class="pivot-title">따라 하고 싶은 AI 작업 흐름 + 연속 발행</p>
+          <p class="pivot-desc">8/5 "주식 분석할 시간이 없어서 클로드한테 시켰습니다" 릴스가 조회 <strong>68.4만</strong>, 저장 <strong>1.48만</strong>, 공유 5,520회를 기록했습니다. 2월 릴스와 비교하면 조회는 2배, 저장은 12배입니다. 다음 날부터 후속편, 영상 편집 자동화편, 크로스포스팅 자동화편을 4일 연속 올려 유입된 사람을 붙잡았습니다.</p>
+          <span class="pivot-result result-good">2주 만에 팔로워 427 → 6,433명</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">8월 연속 발행</p>
+            <div class="ref-strip">
+              <div class="ph">클로드 주식 분석<br>(8/5)</div>
+              <div class="ph">후속편<br>(8/6)</div>
+              <div class="ph">영상 편집 자동화<br>(8/7)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pivot-step step-4 reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="pivot-badge"><span class="pivot-dot">04</span><span class="pivot-phase">2026.09 – 12 · 확장</span></div>
+          <p class="pivot-title">1만 팔로워, 브랜드 협업, 다음 기회로 연결</p>
+          <p class="pivot-desc">10월 셋째 주 팔로워 1만 명을 넘었고, AI 툴 브랜드를 중심으로 협업 제안이 들어오기 시작했습니다. 채널 성격에 맞는 제안만 골라 유료 협업 2건과 현물 협찬 1건을 진행했습니다. 채널을 키운 경험으로 네이버 AI 디깅클럽에도 합격해 수료했습니다.</p>
+          <span class="pivot-result result-good">2026.10.19 주 10,045명</span>
+        </div>
+        <div class="split-side"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section id="formats">
+  <div class="inner">
+    <p class="section-label reveal">Content Formats</p>
+    <h2 class="section-title reveal reveal-delay-1">역할이 다른 <em>다섯 가지 포맷</em></h2>
+    <p class="section-lead reveal reveal-delay-2">한 콘텐츠에 모든 것을 담지 않고 주제를 니치하게 쪼개 시리즈로 만들었습니다. 포맷마다 맡은 역할(저장, 검색, 참여, 구독)이 다릅니다.</p>
+
+    <div class="format-item reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="format-head"><span class="format-num">01</span><span class="format-title">AI 작업 흐름 튜토리얼</span><span class="format-type">핵심 성장 엔진</span></div>
+          <p class="format-desc">제가 실제로 쓰는 AI 작업 흐름을 순서대로 보여 주는 릴스와 캐러셀입니다. 주제별 저장률 <strong>3.53%</strong>로 1위이고, "릴스 한 편 두 시간 → AI에게 단계별로 맡기기" 캐러셀은 저장률 <strong>5.70%</strong>로 채널 최고입니다. 저장률 상위 5개 중 4개가 이 포맷이며, 전후 숫자(두 시간 → 10분)가 들어가면 저장률이 특히 높았습니다.</p>
+          <span class="format-badge badge-acc">저장 · 팔로워 유입</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">예시</p>
+            <div class="ref-strip">
+              <div class="ph sq">릴스 제작 자동화 캐러셀<br>(저장률 5.70%)</div>
+              <div class="ph">10분 릴스 제작<br>(저장률 4.53%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="format-item reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="format-head"><span class="format-num">02</span><span class="format-title">정보형 기기 쇼츠</span><span class="format-type">검색 자산</span></div>
+          <p class="format-desc">신제품 기능을 "~하는 법"으로 짧게 시연하는 쇼츠입니다. 갤럭시 Z 폴드8 "동영상 배경화면 설정하는 법"은 조회 <strong>55,215회</strong>로 유튜브 채널 최고입니다. 갤럭시 기기 쇼츠의 평균 시청률은 103%로, 반복 시청이 많았습니다.</p>
+          <span class="format-badge badge-gold">유튜브 최고 조회</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">예시</p>
+            <div class="ref-strip">
+              <div class="ph">폴드8 배경화면 쇼츠<br>(55,215회)</div>
+              <div class="ph">버즈 온 숨은 기능 5가지<br>(5,925회)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="format-item reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="format-head"><span class="format-num">03</span><span class="format-title">정보형 + POV 시리즈</span><span class="format-type">니치 분할</span></div>
+          <p class="format-desc">한 제품을 대학생의 구체적인 상황 여러 개로 쪼개 시리즈로 만듭니다. 갤럭시 북6는 "노트북 살 때 이거 4개만 보세요", "POV: 내일 발표인 거 까먹은 대학생의 새벽", "16:10 화면비" 등 5일간 인스타·유튜브 10편으로 나눠 조회 합 <strong>20,052회</strong>를 기록했고, 미션 1위에 선정됐습니다.</p>
+          <span class="format-badge badge-acc">갤럭시 북6 미션 1위</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">갤럭시 북6 시리즈 (2026.09.21–25)</p>
+            <div class="ref-strip">
+              <div class="ph">노트북 살 때<br>이거 4개만</div>
+              <div class="ph">POV: 발표 전날<br>새벽</div>
+              <div class="ph">옆면 포트 체크</div>
+              <div class="ph">16:10 화면비</div>
+              <div class="ph">안 쓰면 손해인<br>기능 3개</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="format-item reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="format-head"><span class="format-num">04</span><span class="format-title">댓글 키워드 CTA</span><span class="format-type">참여 유도</span></div>
+          <p class="format-desc">캡션에 "댓글로 키워드를 남기면 자료를 보내드려요"를 넣고, 자동 DM으로 노션 자료(토익 900 플래너, 상황별 AI 프롬프트, 갤대서 지원 자료)를 보냅니다. 팔로워에게 실제로 필요한 정보를 주면 참여가 늘고, 참여가 높을수록 더 멀리 퍼진다고 봤습니다. 이 CTA가 있는 게시물의 저장률은 <strong>2.41%</strong>, 없는 게시물은 <strong>0.87%</strong>였고 댓글 중앙값은 10개와 0개였습니다.</p>
+          <span class="format-badge badge-acc">저장률 약 2.8배</span>
+          <span class="format-badge badge-gray">최대 바이럴 2편 제외 집계</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">예시</p>
+            <div class="ref-strip">
+              <div class="ph sq">갤대서 7기 모집 캐러셀<br>(댓글 142개)</div>
+              <div class="ph">자동 DM 화면</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="format-item reveal">
+      <div class="split">
+        <div class="split-main">
+          <div class="format-head"><span class="format-num">05</span><span class="format-title">검색형 롱폼·블로그</span><span class="format-type">구독 · 장기 유입</span></div>
+          <p class="format-desc">시험·자격증 후기처럼 시기마다 다시 검색되는 주제를 롱폼과 블로그로 남깁니다. 토익 900 롱폼 1편이 구독 유입 <strong>52명</strong>으로 채널 최고 쇼츠와 같았고, 영상별 구독 유입 188명 중 45%를 롱폼 5편이 데려왔습니다. 블로그 토익 글은 누적 4,302회로 블로그 전체 조회의 37%입니다.</p>
+          <span class="format-badge badge-gray">구독 유입</span>
+        </div>
+        <div class="split-side">
+          <div class="ref-block">
+            <p class="ref-caption">예시</p>
+            <div class="ref-strip">
+              <div class="ph wide">토익 900 롱폼</div>
+              <div class="ph wide">SQLD 합격 후기 블로그</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALAXY -->
+<section id="galaxy">
+  <div class="inner">
+    <p class="section-label reveal">Samsung Galaxy Campus Supporters</p>
+    <h2 class="section-title reveal reveal-delay-1">갤럭시 대학생 서포터즈 <em>6기</em></h2>
+    <p class="section-lead reveal reveal-delay-2">2025.12 – 2026.11 활동. 분기 평가는 필수 미션의 조회·좋아요·댓글 평균 순위(정량)와 창의성·정성도(정성)를 함께 봅니다.</p>
+    <div class="award-grid reveal reveal-delay-2">
+      <div class="award"><p class="a-k">1분기</p><p class="a-v">1위</p><p class="a-d">서포터즈 100명 중 최우수</p></div>
+      <div class="award"><p class="a-k">2분기</p><p class="a-v">우수</p><p class="a-d">공동 2위</p></div>
+      <div class="award"><p class="a-k">갤럭시 북6 미션</p><p class="a-v">1위</p><p class="a-d">9/21–25 정보형 + POV 시리즈 전체</p></div>
+      <div class="award"><p class="a-k">갤럭시 S26</p><p class="a-v">우수작</p><p class="a-d">"시험 기간, 갤럭시 S26을 더 효율적으로 쓰는 방법"</p></div>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-item"><span class="stat-number acc">86<span class="stat-unit">개</span></span><span class="stat-label">미션 게시물</span><span class="stat-sub">인스타 40 · 유튜브 46</span></div>
+      <div class="stat-item"><span class="stat-number">12.9<span class="stat-unit">만</span></span><span class="stat-label">유튜브 미션 조회 합</span><span class="stat-sub">128,669회</span></div>
+      <div class="stat-item"><span class="stat-number gold">55,215</span><span class="stat-label">최고 조회 쇼츠</span><span class="stat-sub">폴드8 동영상 배경화면</span></div>
+      <div class="stat-item"><span class="stat-number">295</span><span class="stat-label">최다 저장 게시물</span><span class="stat-sub">7기 모집 캐러셀 · 도달 11,308 · 댓글 142</span></div>
+    </div>
+    <div class="split">
+      <div class="split-main">
+        <div class="body-text reveal">
+          <p><strong>미션을 대학생의 관심사로 바꿔 풀었습니다.</strong> 갤럭시탭 미션은 "A+ 쓸어담는 비결", S26 미션은 "시험 기간에 더 효율적으로 쓰는 방법", 북6 미션은 "노트북 살 때 이거 4개만 보세요"처럼 대학생이 실제로 고민하는 상황에서 출발했습니다.</p>
+          <p><strong>체험 제품마다 검색형 튜토리얼을 만들었습니다.</strong> 폴드8 울트라, 북6, S26, 탭 S12, 버즈 온 체험단에 참여했고, "설정하는 법", "숨은 기능"처럼 사람들이 검색하는 제목을 붙였습니다.</p>
+          <p><strong>활동 규칙을 먼저 확인했습니다.</strong> 활동 중 받은 폴드8 케이스 협업 제안은 운영국에 문의해 호환 액세서리 광고가 불가하다는 답을 받고 정리했습니다.</p>
+          <p><strong>활동 마무리로 7기 모집 시리즈를 만들었습니다.</strong> 6기 회고 캐러셀은 인스타그램 캐러셀 중 팔로우 유입 1위(39명)였습니다.</p>
+        </div>
+      </div>
+      <div class="split-side reveal">
+        <div class="ref-block">
+          <p class="ref-caption">대표 미션 콘텐츠</p>
+          <div class="ref-strip">
+            <div class="ph">폴드8 배경화면 쇼츠</div>
+            <div class="ph">S26 시험 기간<br>우수작</div>
+            <div class="ph sq">7기 모집 캐러셀</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="stats-source reveal">* 미션 게시물·조회는 갤대서 표기가 확인된 86건 기준(2026.12.14 집계) · 인스타그램 조회는 일부 미수집이라 유튜브 기준으로 표기</p>
+  </div>
+</section>
+
+<!-- COLLAB -->
+<section id="collab">
+  <div class="inner">
+    <p class="section-label reveal">Brand Collaborations</p>
+    <h2 class="section-title reveal reveal-delay-1">주제가 <em>협업</em>을 불러왔습니다</h2>
+    <p class="section-lead reveal reveal-delay-2">AI 작업 흐름을 다루는 채널로 자리 잡자 2026년 하반기에만 AI·서비스 브랜드 10여 곳에서 제안이 들어왔습니다. 얼굴 비노출, 실제 작업 흐름 안에서 쓰는 장면이라는 채널 기준에 맞는 건만 골라 진행했고, 제품을 제 작업 흐름에 넣는 기획을 직접 역제안했습니다.</p>
+
+    <div class="collab-grid reveal reveal-delay-2">
+      <div class="collab">
+        <p class="c-topic">공부 × AI 리서치</p>
+        <p class="c-name">AI 리서치 워크스페이스</p>
+        <p class="c-what">해외 AI 스타트업 · 2026.05 · 릴스 1편</p>
+        <p class="c-price">$80 + 어필리에이트 10%</p>
+        <p>월 4편 장기 파트너십 제안을 받고, 본업과 병행할 수 있도록 기존 계정 단건 협업을 <strong>역제안</strong>했습니다. "AI 답변 복붙하다 걸린다"는 대학생 고민에서 출발한 "최우수장학금 비결" 릴스로 풀었습니다.</p>
+        <p>계약 전 유료 기능 지원, 계약서, 광고 사용권 범위·기간, 정산·세금, 어필리에이트 확인 방법 5가지를 질의했습니다.</p>
+        <p class="c-res">조회 4,773 · 앞뒤 30일 게시물 조회 중앙값의 1.9배</p>
+      </div>
+      <div class="collab">
+        <p class="c-topic">강의 노트 × 자동화</p>
+        <p class="c-name">AI 녹음기</p>
+        <p class="c-what">AI 하드웨어 브랜드 · 2026.09 · 릴스 + 쇼츠</p>
+        <p class="c-price">현물 협찬 (정가 약 28.9만 원)</p>
+        <p>녹음기를 MCP로 AI에 연결해 <strong>한 달치 강의를 노션 문서로 정리하는 워크플로우</strong>로 기획했습니다. "이번 학기 강의 노트, 제가 정리한 건 하나도 없습니다"라는 대학생 상황으로 시작했습니다.</p>
+        <p class="c-res">인스타 조회 2,330 · 유튜브 평균 시청률 46.9%</p>
+      </div>
+      <div class="collab">
+        <p class="c-topic">영어 공부 × AI 번역</p>
+        <p class="c-name">AI 번역 브라우저 확장</p>
+        <p class="c-what">글로벌 AI 번역 서비스 · 2026.12 · 릴스 + 쇼츠</p>
+        <p class="c-price">25만 원 (VAT 별도) + 어필리에이트</p>
+        <p>"영어 자료를 AI로 읽는 공부 흐름" 숏폼을 <strong>역제안</strong>했습니다. 전자계약 과정에서 효력일 오기와 자료 소유 조항을 직접 짚어 수정했습니다.</p>
+        <p class="c-res">선금·잔금 50:50 정산 완료 · 성과 집계 중</p>
+      </div>
+    </div>
+
+    <p class="section-label reveal" style="margin-top:52px;">Proposals</p>
+    <h3 class="pivot-title reveal">진행하지 않은 제안과 이유</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>시기</th><th>브랜드 유형</th><th>제안</th><th>대응</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>2026.05</td><td><strong>병원 정보 플랫폼</strong></td><td>브랜디드 광고</td><td>단가 20–30만 원과 롱폼 시청자층 자료 회신</td><td><span class="tag tag-no">회신 없음</span></td></tr>
+          <tr><td>2026.09</td><td><strong>스마트폰 액세서리 브랜드</strong></td><td>폴드8 케이스 릴스</td><td>갤대서 운영국에 문의, 호환 액세서리 광고 불가 확인</td><td><span class="tag tag-rule">규정상 정리</span></td></tr>
+          <tr><td>2026.09</td><td><strong>AI 에이전트 서비스</strong></td><td>실사용형 콘텐츠, Pro 제공 + 커미션 10%</td><td>조건 확인 후 진행 중인 프로젝트 일정과 겹쳐 고사</td><td><span class="tag tag-no">고사</span></td></tr>
+          <tr><td>2026.09</td><td><strong>해외 AI 툴 마케팅 대행사</strong></td><td>인스타그램 숏폼</td><td>30–60초 1편 15만 원 견적</td><td><span class="tag tag-no">미확정</span></td></tr>
+          <tr><td>2026.09</td><td><strong>AI 커리어 플랫폼</strong></td><td>릴스 1편, 고정비 + 조회 인센티브</td><td>가이드 3종 중 채널에 맞는 안 선택, "AI 인재가 가고 싶은 회사 티어" 기획 제안</td><td><span class="tag tag-no">회신 없음</span></td></tr>
+          <tr><td>2026.09</td><td><strong>일정·할 일 관리 앱</strong></td><td>제품 사용 제안</td><td>기존 캘린더 대비 차별점 질의</td><td><span class="tag tag-no">진행 안 함</span></td></tr>
+          <tr><td>2026.09</td><td><strong>AI 리서치 에이전트</strong> (광고 대행사 경유)</td><td>릴스 유료광고</td><td>-</td><td><span class="tag tag-no">진행 안 함</span></td></tr>
+          <tr><td>2026.10</td><td><strong>AI 뮤직비디오 서비스</strong></td><td>앰배서더 프로그램</td><td>-</td><td><span class="tag tag-no">진행 안 함</span></td></tr>
+          <tr><td>2026.10</td><td><strong>AI 3D 생성 서비스</strong> (대행사 경유)</td><td>유료 유튜브</td><td>얼굴 비노출·화면 녹화 형식 가능 여부 확인 요청</td><td><span class="tag tag-no">미확정</span></td></tr>
+          <tr><td>2026.10</td><td><strong>글로벌 빅테크의 AI 영상 생성 앱</strong> (대행사 경유)</td><td>앱 콘텐츠 협업</td><td>화면 녹화 형식으로 긍정 회신</td><td><span class="tag tag-no">브랜드 일정으로 불발</span></td></tr>
+          <tr><td>2026.10–11</td><td><strong>AI 영상·PPT 툴</strong> (해외 대행사 경유)</td><td>AI 툴 협업</td><td>채널 소개와 형식 조건 영문 회신</td><td><span class="tag tag-no">미확정</span></td></tr>
+          <tr><td>2026.11</td><td><strong>웹사이트 빌더</strong> (대행사 경유)</td><td>릴스 협업</td><td>릴스 1편 + 파트너십 광고 3개월 + 자동 DM 포함 <strong>65만 원</strong> 제시</td><td><span class="tag tag-no">브랜드 검토 후 미확정</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="learnings-grid reveal">
+      <div class="learning-item"><strong>단가 흐름</strong><p>15만 원(9월 견적) → 25만 원 확정(12월) → 65만 원 제시(11월, 광고 사용권·자동 DM 포함). 팔로워 1만 이후 사용권 범위에 따라 단가를 나눠 제시했습니다.</p></div>
+      <div class="learning-item"><strong>협업 콘텐츠의 숙제</strong><p>협찬 콘텐츠 저장률은 0.66–1.0%로 채널 평균 2.52%보다 낮았습니다. 제품이 중심에 오면 저장 동기가 약해져, 제품을 작업 흐름 속 한 단계로 넣는 기획을 계속 다듬고 있습니다.</p></div>
+    </div>
+    <p class="stats-source reveal">* 조건·금액은 협업 메일과 계약서 기준 · 성과는 2026.12.14 API 집계 (AI 번역 확장 협업은 게시 6일차)</p>
+  </div>
+</section>
+
+<!-- OPS -->
+<section id="ops">
+  <div class="inner">
+    <p class="section-label reveal">Operations</p>
+    <h2 class="section-title reveal reveal-delay-1">AI 기반 <em>1인 운영 체제</em></h2>
+    <p class="section-lead reveal reveal-delay-2">제작·발행·성과 수집 대부분을 Claude Code와 스크립트로 자동화했습니다. 사람이 하는 일은 주제 선정, 대본·최종본 컨펌, 발행 승인입니다.</p>
+    <div class="ai-list reveal reveal-delay-2">
+      <div class="ai-item"><span class="ai-k">기획</span><span class="ai-v">Claude Code가 주제 후보와 자료를 모으고 문장 단위 대본을 쓰며, 문장마다 쓸 화면 녹화 클립까지 매칭합니다. 기준은 실제로 쓰는 작업 흐름, 따라 할 수 있는 순서, 전후 숫자, 댓글로 받을 자료입니다.</span></div>
+      <div class="ai-item"><span class="ai-k">제작</span><span class="ai-v">ElevenLabs 나레이션(문장 900개 이상 캐싱) → 스티커·BGM → Python으로 자막·카드 렌더 → FFmpeg 합성. 초기 CapCut 자동화를 코드 렌더로 바꾸고 CapCut은 해지했습니다.</span></div>
+      <div class="ai-item"><span class="ai-k">발행</span><span class="ai-v">유튜브는 API로 비공개 업로드 후 예약 공개(주 3회 19–20시), 인스타그램은 예약 발행 도구에서 Graph API 직접 업로드로 옮기는 중입니다. 최종 발행만큼은 사람이 누릅니다.</span></div>
+      <div class="ai-item"><span class="ai-k">배포</span><span class="ai-v">댓글 키워드 → 자동 DM → 노션 자료 링크. 토익 플래너, AI 프롬프트 모음, 갤대서 지원 자료를 배포했습니다.</span></div>
+      <div class="ai-item"><span class="ai-k">성과 수집</span><span class="ai-v">매주 토요일 3개 플랫폼 성과를 자동 수집해 주제·형식별 저장률 대시보드를 갱신합니다. 로컬 스케줄러 → GitHub Actions → 클라우드 예약 작업으로 세 번 옮겨 PC 없이도 돌아갑니다.</span></div>
+    </div>
+    <p class="ai-note reveal">릴스 1편 제작 시간을 <strong>약 2시간에서 10분</strong>으로 줄였고, 이 과정을 공개한 릴스는 저장률 4.53%를 기록했습니다. 자동화 스택 월 고정비는 <strong>$154</strong>(Claude·Figma·ElevenLabs)입니다.</p>
+
+    <div class="learnings-grid reveal" style="margin-top:36px;">
+      <div class="learning-item"><strong>저장률을 핵심 지표로</strong><p>조회 35.9만 회·저장률 0.40% 릴스와 조회 68.4만 회·저장 1.48만 회 릴스의 비교로, 팔로워를 만드는 건 다시 찾아볼 이유라는 걸 확인했습니다.</p></div>
+      <div class="learning-item"><strong>바이럴 직후의 4일</strong><p>같은 주제를 4일 연속 이어서 한 편의 바이럴이 팔로워 성장으로 이어지게 만들었습니다. 8월 게시물 평균 저장률은 3.92%로 월별 최고입니다.</p></div>
+      <div class="learning-item"><strong>채널이 다음 기회의 스펙</strong><p>채널 운영 → 갤대서 합격 → 채널 성장 → 네이버 AI 디깅클럽 합격과 브랜드 협업으로 이어졌습니다.</p></div>
+      <div class="learning-item"><strong>다음 과제</strong><p>팔로워는 10월 이후 1만 명 근처에서 유지되고 있습니다. 실제 시청자층(25–44세)에 맞춘 주제 확장과 협업 콘텐츠 저장률 개선을 다음 성장 레버로 보고 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <div>
+      <h2 class="footer-title">원즈 <em>WONS</em></h2>
+      <p class="footer-sub">대학생·취준생을 위한 자기계발·생산성 채널. 기획부터 제작 자동화, 브랜드 협업까지 직접 운영한 1인 미디어 포트폴리오</p>
+    </div>
+    <div class="footer-right">
+      <p class="footer-brand"><a href="https://www.instagram.com/wons_routine/" target="_blank" rel="noopener">Instagram @wons_routine</a> · <a href="https://www.youtube.com/channel/UCBd1L_CkutZhx5zpyj_TyHw" target="_blank" rel="noopener">YouTube</a></p>
+      <p class="footer-copy">2025.10 — 운영 중 · 수치 기준일 2026.12.14</p>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox">
+  <span class="lightbox-close" id="lb-close">×</span>
+  <img id="lb-img" src="" alt="">
+  <p class="lightbox-cap" id="lb-cap"></p>
+</div>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }});
+}, { threshold:0.06, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.id; });
+  navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--acc)' : ''; });
+});
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+function openLb(src, cap) { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeLb() { lb.classList.remove('open'); lbImg.src = ''; document.body.style.overflow = ''; }
+document.querySelectorAll('img.zoomable').forEach(img => img.addEventListener('click', () => openLb(img.src, img.alt)));
+lb.addEventListener('click', closeLb);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
