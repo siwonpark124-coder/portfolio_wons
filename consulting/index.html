@@ -92,6 +92,25 @@ footer a{color:var(--muted)}
  nav ul{display:none}
  section{padding:48px 0}
 }
+
+mark{background:linear-gradient(transparent 58%,#ffe48a 58%);color:inherit;padding:0 1px}
+.answer{background:#eef3f9;border-top:3px solid var(--acc);border-bottom:none;padding:22px 26px 24px}
+.answer .lbl{color:var(--acc);font-weight:600}
+.kpi{background:#f5f7fa;border-top:3px solid var(--acc);padding:14px 16px 16px}
+.kpi .v{color:var(--acc)}
+ol.steps li{background:#f5f7fa;border-top:3px solid #9fb3cc;padding:14px 18px 18px}
+.box{background:#f7f7f5;border-top:3px solid #c9c9c4;padding:16px 18px 18px}
+.box.q{background:#fff8e6;border-top:3px solid #d9a521}
+.box.q .lbl{color:#9a6c00;font-weight:600}
+.tree .root{background:var(--acc);border-color:var(--acc);color:#fff}
+.br .n{background:#eef3f9;border-color:#9fb3cc}
+.br .leaf div{background:#fafafa}
+.br .leaf div.y{background:#fff8e6;border-color:#d9a521}
+.br .leaf div b{color:#9a6c00;font-weight:600}
+tr.hl td{background:#fff8e6}
+th{background:#eef3f9;color:var(--acc);border-bottom:2px solid var(--acc)}
+.chart{background:#fafbfc;border-top:3px solid var(--acc);padding:14px 16px 8px}
+.tag{font-weight:600}
 </style>
 </head>
 <body>
@@ -109,7 +128,7 @@ footer a{color:var(--muted)}
 <section id="summary"><div class="wrap">
   <div class="tag"><span class="no">1</span>요약</div>
   <div class="answer"><div class="lbl">결론</div>
-  <p>2026년 8월 AI 자동화 릴스 한 편이 퍼지며 인스타그램 팔로워가 2주 만에 427명에서 6,433명이 됐습니다. 2월에도 비슷한 규모로 퍼진 릴스가 있었지만 팔로워는 거의 늘지 않았기 때문에, 두 콘텐츠와 주제별 데이터를 돌아보며 차이를 찾았고 저장률(저장 ÷ 도달)을 핵심 지표로 정했습니다. 바이럴 직후에는 4일 연속 후속편으로 유입을 붙잡고, 제작 자동화로 발행량을 늘려 19주 만에 10,023명이 됐습니다.</p></div>
+  <p>2026년 8월 AI 자동화 릴스 한 편이 퍼지며 <mark>인스타그램 팔로워가 2주 만에 427명에서 6,433명이 됐습니다</mark>. 2월에도 비슷한 규모로 퍼진 릴스가 있었지만 팔로워는 거의 늘지 않았기 때문에, 두 콘텐츠와 주제별 데이터를 돌아보며 차이를 찾았고 <mark>저장률(저장 ÷ 도달)을 핵심 지표로 정했습니다</mark>. 바이럴 직후에는 4일 연속 후속편으로 유입을 붙잡고, 제작 자동화로 발행량을 늘려 <mark>19주 만에 10,023명이 됐습니다</mark>.</p></div>
   <div class="grid4">
     <div class="kpi"><div class="v">23배</div><div class="l">19주간 인스타 팔로워<br>427명 → 10,023명</div></div>
     <div class="kpi"><div class="v">4.6배</div><div class="l">AI·자동화 주제 저장률(2.65%)<br>÷ 기기 리뷰(0.58%)</div></div>
@@ -117,7 +136,7 @@ footer a{color:var(--muted)}
     <div class="kpi"><div class="v">2시간 → 10분</div><div class="l">릴스 1편 제작 시간<br>월 고정비 $132</div></div>
   </div>
   <ol class="steps" style="margin-top:34px">
-    <li><h3>결과에서 출발한 질문</h3>2월 릴스(조회 35.9만)와 8월 릴스(68.4만) 중 왜 8월 릴스만 팔로워를 만들었는지, 노출과 팔로우 전환으로 나눠 봤습니다.</li>
+    <li><h3>결과에서 출발한 질문</h3>2월 릴스(조회 35.9만)와 8월 릴스(68.4만) 중 왜 <mark>8월 릴스만 팔로워를 만들었는지</mark>, 노출과 팔로우 전환으로 나눠 봤습니다.</li>
     <li><h3>사후 분석</h3>주제별 저장률과 조회수를 같이 놓고, 노출형 콘텐츠와 축적형 콘텐츠를 구분했습니다.</li>
     <li><h3>운영 기준화</h3>저장률을 주간 성과 리포트의 핵심 지표로 두고, 주제·형식별 저장률로 다음 기획을 정하는 구조를 만들었습니다.</li>
   </ol>
@@ -203,7 +222,7 @@ footer a{color:var(--muted)}
         <tr><td>리스트·TOP형</td><td class="num">8</td><td class="num">1.04%</td></tr>
         <tr><td>스토리·경험담</td><td class="num">15</td><td class="num">0.55%</td></tr>
       </table></div>
-      <p style="margin-top:16px">따라 할 수 있는 순서와 전후 숫자(예: 2시간 → 10분)가 있는 콘텐츠가 저장됐습니다. 경험담과 브이로그는 공감은 얻지만 다시 볼 이유가 적었습니다.</p>
+      <p style="margin-top:16px"><mark>따라 할 수 있는 순서와 전후 숫자(예: 2시간 → 10분)가 있는 콘텐츠가 저장됐습니다</mark>. 경험담과 브이로그는 공감은 얻지만 다시 볼 이유가 적었습니다.</p>
       <div class="box" style="margin-top:18px"><div class="lbl">데이터 검증 메모</div>처음 받은 집계표는 AI·자동화 저장률을 3.53%로 보여 줬습니다. 원자료를 다시 보니 도달 값이 없는 게시물 20개의 저장까지 분자에 들어가 있어, 도달과 저장이 모두 있는 게시물만으로 다시 계산했습니다. 수치는 낮아졌지만 순위와 결론은 그대로였습니다.</div>
     </div>
   </div>
@@ -238,7 +257,7 @@ footer a{color:var(--muted)}
       <h3>1. 바이럴 이후 연속 발행</h3>
       <p>8/5 주식 분석 자동화 릴스 다음 날부터 후속편, 영상 편집 자동화편, 크로스포스팅 자동화편을 연이어 냈습니다. 8/6 후속편은 저장률 3.5%, 평균 시청 24.1초로 채널 최고 시청 시간을 기록했습니다.</p>
       <h3 style="margin-top:20px">2. 제작 공정 자동화</h3>
-      <p>대본, 나레이션, 자막, 합성, 업로드, 성과 수집을 Claude Code와 스크립트로 자동화하고, 사람은 주제 선정과 최종 승인만 맡았습니다. 릴스 1편 제작 시간이 약 2시간에서 10분으로 줄었고, 월 고정비는 $132(Claude $110, ElevenLabs $22)입니다.</p>
+      <p>대본, 나레이션, 자막, 합성, 업로드, 성과 수집을 Claude Code와 스크립트로 자동화하고, 사람은 주제 선정과 최종 승인만 맡았습니다. <mark>릴스 1편 제작 시간이 약 2시간에서 10분으로 줄었고</mark>, 월 고정비는 $132(Claude $110, ElevenLabs $22)입니다.</p>
       <div class="tblwrap" style="margin-top:14px"><table>
         <tr><th>월평균 발행</th><th class="num">2026.03–07</th><th class="num">2026.08–11</th></tr>
         <tr><td>인스타그램</td><td class="num">1.6편</td><td class="num">14.8편</td></tr>
@@ -270,7 +289,7 @@ footer a{color:var(--muted)}
     <div>
       <h3>이 분석의 한계</h3>
       <ul class="dots lim">
-        <li><strong>집중 리스크:</strong> 19주 증가분 9,596명 중 6,006명(63%)이 8/5 릴스 직후 2주에 생겼고, 그 한 편이 인스타 누적 조회의 39%를 차지합니다. 이 바이럴은 저장률 분석보다 먼저 일어났기 때문에, 분석으로 정한 기준이 이후 성장에 얼마나 기여했는지는 아직 증명하지 못했습니다.</li>
+        <li><strong>집중 리스크:</strong> 19주 증가분 9,596명 중 6,006명(63%)이 8/5 릴스 직후 2주에 생겼고, 그 한 편이 인스타 누적 조회의 39%를 차지합니다. 이 바이럴은 저장률 분석보다 먼저 일어났기 때문에, <mark>분석으로 정한 기준이 이후 성장에 얼마나 기여했는지는 아직 증명하지 못했습니다</mark>.</li>
         <li><strong>인과 미확인:</strong> 저장과 팔로우의 관계는 상관입니다. 콘텐츠별 팔로우 유입은 API가 캐러셀에만 제공해 직접 검증하지 못했습니다.</li>
         <li><strong>작은 표본:</strong> 주제별 게시물이 3~21개이고, 89개 중 20개는 도달 값이 없어 저장률 계산에서 빠졌습니다.</li>
         <li><strong>정체:</strong> 10/19 주 10,045명 이후 12/7 주 10,025명으로, 11월에 22편을 냈는데도 순증이 없었습니다.</li>
